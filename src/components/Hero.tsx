@@ -33,7 +33,10 @@ const Hero = () => {
               duration={ANIMATION_MS}
             />
           </div>
-          Full-stack by skill.
+          <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span>Full-stack by skill.</span>
+            <span>Open to work.</span>
+          </span>
         </h2>
       </div>
     </div>
