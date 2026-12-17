@@ -9,39 +9,47 @@ import { SectionHeader } from "./ui/SectionHeader";
 const LINE_DURATION = 2.5;
 const DOT_RADIUS = 3.5;
 
+const growthPath =
+  "M 45 155 L 80 148 L 115 152 L 150 135 L 185 140 L 215 118 L 218 108 L 280 100 L 310 108 L 345 88 L 375 95 L 378 68 L 388 45";
+
+const learningFrom = { x: 388, y: 45 };
+const learningTo = { x: 508, y: 45 };
+const learningPath = `M ${learningFrom.x} ${learningFrom.y} L ${learningTo.x} ${learningTo.y}`;
+
+const milestones = [
+  {
+    exp: experiences[0],
+    cx: 45,
+    cy: 155,
+    textY: 173,
+    align: "middle" as const,
+  },
+  {
+    exp: experiences[1],
+    cx: 218,
+    cy: 108,
+    textY: 126,
+    align: "middle" as const,
+  },
+  {
+    exp: experiences[2],
+    cx: 388,
+    cy: 45,
+    textY: 63,
+    align: "middle" as const,
+  },
+  {
+    exp: experiences[3],
+    cx: learningTo.x,
+    cy: learningTo.y,
+    textY: 63,
+    align: "middle" as const,
+  },
+];
+
 const Experience = () => {
-  // ~75% of viewBox width — leaves room on the right for future companies
-  const stockPath =
-    "M 45 155 L 80 148 L 115 152 L 150 135 L 185 140 L 215 118 L 245 108 L 280 100 L 310 108 L 345 88 L 375 95 L 405 70 L 430 45";
-
-  const milestones = [
-    {
-      exp: experiences[0],
-      cx: 45,
-      cy: 155,
-      textX: 45,
-      textY: 173,
-      align: "middle" as const,
-    },
-    {
-      exp: experiences[1],
-      cx: 245,
-      cy: 108,
-      textX: 245,
-      textY: 126,
-      align: "middle" as const,
-    },
-    {
-      exp: experiences[2],
-      cx: 430,
-      cy: 45,
-      textX: 430,
-      textY: 63,
-      align: "middle" as const,
-    },
-  ];
-
   const [pulseActive, setPulseActive] = useState(false);
+  const lastIndex = milestones.length - 1;
 
   return (
     <div className="relative mt-8 max-w-3xl">
@@ -54,7 +62,7 @@ const Experience = () => {
           preserveAspectRatio="xMinYMid meet"
         >
           <motion.path
-            d={stockPath}
+            d={growthPath}
             fill="none"
             strokeWidth="1.5"
             strokeLinecap="round"
@@ -64,34 +72,43 @@ const Experience = () => {
             whileInView={{ pathLength: 1 }}
             viewport={{ once: true, margin: "-50px" }}
             transition={{ duration: LINE_DURATION, ease: "easeInOut" }}
+          />
+
+          <motion.path
+            d={learningPath}
+            fill="none"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            className="stroke-zinc-600"
+            initial={{ pathLength: 0 }}
+            whileInView={{ pathLength: 1 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{
+              duration: 0.45,
+              ease: "easeInOut",
+              delay: LINE_DURATION * 0.92,
+            }}
             onAnimationComplete={() => setPulseActive(true)}
           />
 
           {milestones.map((m, i) => {
-            const isCurrent = i === milestones.length - 1;
+            const isCurrent = i === lastIndex;
             const nodeDelay =
-              0.15 + (i / (milestones.length - 1)) * LINE_DURATION * 0.85;
+              i === lastIndex
+                ? LINE_DURATION * 0.92 + 0.2
+                : 0.15 + (i / (lastIndex - 1)) * LINE_DURATION * 0.85;
 
             const duration = m.exp.duration;
             const padX = 8;
             const tipW = duration.length * 5.8 + padX * 2;
             const tipH = 16;
-            // First node sits on the left edge — open the pill to the right so it isn't clipped
             const isFirst = i === 0;
-            const tipX = isFirst ? m.cx - 40 : m.cx - tipW / 2;;
+            const tipX = isFirst ? m.cx - 40 : m.cx - tipW / 2;
             const tipY = m.cy - tipH - 16;
             const tipTextX = isFirst ? tipX + tipW / 2 : m.cx;
 
             return (
-              <g key={i} className="group/node cursor-pointer">
-                <rect
-                  x={m.cx - 36}
-                  y={m.cy - 36}
-                  width="72"
-                  height="72"
-                  fill="transparent"
-                />
-
+              <g key={i}>
                 {isCurrent && pulseActive && (
                   <motion.circle
                     cx={m.cx}
@@ -133,35 +150,37 @@ const Experience = () => {
                   viewport={{ once: true }}
                   transition={{ duration: 0.35, delay: nodeDelay + 0.15 }}
                 >
-                  <g className="opacity-0 group-hover/node:opacity-100 transition-opacity duration-300 pointer-events-none">
-                    <rect
-                      x={tipX}
-                      y={tipY}
-                      width={tipW}
-                      height={tipH}
-                      rx={3}
-                      className="fill-zinc-800 stroke-zinc-700"
-                      strokeWidth="0.75"
-                    />
-                    <text
-                      x={tipTextX}
-                      y={tipY + tipH / 2}
-                      fontSize="11"
-                      textAnchor="middle"
-                      dominantBaseline="central"
-                      className="font-mono fill-zinc-200"
-                    >
-                      {duration}
-                    </text>
-                  </g>
+                  {!isCurrent && (
+                    <>
+                      <rect
+                        x={tipX}
+                        y={tipY}
+                        width={tipW}
+                        height={tipH}
+                        rx={3}
+                        className="fill-zinc-800 stroke-zinc-700"
+                        strokeWidth="0.75"
+                      />
+                      <text
+                        x={tipTextX}
+                        y={tipY + tipH / 2}
+                        fontSize="11"
+                        textAnchor="middle"
+                        dominantBaseline="central"
+                        className="font-mono fill-zinc-200"
+                      >
+                        {duration}
+                      </text>
+                    </>
+                  )}
 
                   <text
-                    x={m.textX}
+                    x={m.cx}
                     y={m.textY}
                     fontSize="11"
                     fontWeight="600"
                     textAnchor={m.align}
-                    className={`${manrope} fill-zinc-50 group-hover/node:fill-white transition-colors duration-300`}
+                    className={`${manrope} fill-zinc-50`}
                   >
                     {m.exp.role || m.exp.company}
                   </text>

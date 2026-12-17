@@ -21,7 +21,13 @@ export const experiences: ExperienceItem[] = [
   {
     role: "Full Stack Engineer",
     company: "Full Stack Engineer",
-    duration: "Mar 2026 - Present",
+    duration: "Mar 2026 - Nov 2026",
     description: "Building full stack applications.",
+  },
+  {
+    role: "Learning",
+    company: "Learning",
+    duration: "Nov 2026 - Present",
+    description: "Building projects and sharpening skills solo.",
   },
 ];
