@@ -12,6 +12,7 @@ const TechStack = () => {
   const techStack: data[] = [
     { name: "Next.js", image: "/techstack/nextjs.png" },
     { name: "React.js", image: "/techstack/react.png" },
+    { name: "React Native", image: "/techstack/react.png" },
     { name: "TypeScript", image: "/techstack/typescript.webp" },
     { name: "JavaScript", image: "/techstack/javascript.png" },
     { name: "MongoDB", image: "/techstack/mongo.png" },
@@ -20,6 +21,7 @@ const TechStack = () => {
     { name: "TailwindCSS", image: "/techstack/tailwind.png" },
     { name: "Node.js", image: "/techstack/node.png" },
     { name: "PostgreSQL", image: "/techstack/postgresql.png" },
+    { name: "SQL", image: "/techstack/sql.png" },
     { name: "Supabase", image: "/techstack/supabase.jpg" },
     { name: "n8n", image: "/techstack/n8n.jpg" },
     { name: "Nakama", image: "/techstack/nakama.png" },
